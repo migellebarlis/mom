@@ -49,8 +49,10 @@ is tracked to illustrate the layout.
 2. Drop the recording (`.m4a`, also `.mp3`/`.wav`) into that folder.
 3. Run **`generate.bat`** - it transcribes the newest meeting folder and writes
    `.txt` / `.srt` / `.md`.
-4. Draft the minutes from the transcript (with your AI agent of choice) and save
-   it as `minutes.md` inside the same meeting folder.
+4. Draft the minutes from the transcript and save it as `minutes.md` inside the
+   same meeting folder. In Cursor, ask the agent to *"draft the minutes"* for the
+   folder — the project skill `draft-minutes` (in `.cursor/skills/`) generates
+   `minutes.md` in the exact format the export scripts expect.
 5. Run **`generate.bat --export-only`** - it builds `minutes.docx` and
    `minutes.pdf` from `minutes.md`.
 
