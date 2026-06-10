@@ -1,0 +1,34 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# ---- Editor / OS ----
+.DS_Store
+Thumbs.db
+*.swp
+
+# ---- Meeting data (PRIVATE) ----
+# Real meetings live under meetings/<name>/ and must NOT be published.
+# Everything in meetings/ is ignored...
+meetings/*
+# ...except the generic sample folder kept for documentation.
+!meetings/sample-board-meeting/
+
+# Even inside tracked folders, never commit audio or generated documents.
+meetings/**/*.m4a
+meetings/**/*.mp3
+meetings/**/*.wav
+meetings/**/*.mp4
+meetings/**/*.aac
+meetings/**/*.flac
+meetings/**/minutes.docx
+meetings/**/minutes.pdf
