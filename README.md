@@ -46,9 +46,10 @@ is tracked to illustrate the layout.
 ## Workflow for a new meeting
 
 1. Create a folder under `meetings\`, e.g. `meetings\2026-01-15-board-meeting\`.
-2. Drop the recording (`.m4a`, also `.mp3`/`.wav`) into that folder.
-3. Run **`generate.bat`** - it transcribes the newest meeting folder and writes
-   `.txt` / `.srt` / `.md`.
+2. Drop the recording (`.m4a`, also `.mp3`/`.wav`) into that folder. If the
+   meeting was recorded in parts, drop them all in.
+3. Run **`generate.bat`** - it transcribes every recording in the newest meeting
+   folder and writes `.txt` / `.srt` / `.md` for each.
 4. Draft the minutes from the transcript and save it as `minutes.md` inside the
    same meeting folder. In Cursor, ask the agent to *"draft the minutes"* for the
    folder — the project skill `draft-minutes` (in `.cursor/skills/`) generates

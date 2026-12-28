@@ -2,8 +2,8 @@
 End-to-end Minutes-of-the-Meeting pipeline orchestrator.
 
 For a given meeting folder it will:
-  1. Transcribe the audio (.m4a/.mp3/.wav) into .txt/.srt/.md  -- if not already
-     done (or when --force is given), via transcribe_gpu.py on the GPU.
+  1. Transcribe every recording (.m4a/.mp3/.wav) into .txt/.srt/.md  -- if not
+     already done (or when --force is given), via transcribe_gpu.py on the GPU.
   2. Export minutes.md into minutes.docx and minutes.pdf -- if minutes.md exists.
 
 The minutes drafting itself (transcript -> minutes.md) is a manual step done
@@ -36,11 +36,12 @@ def log(msg):
 
 
 def find_audio(meeting_dir):
+    recordings = []
     for entry in sorted(os.listdir(meeting_dir)):
         full = os.path.join(meeting_dir, entry)
         if os.path.isfile(full) and os.path.splitext(entry)[1].lower() in AUDIO_EXTS:
-            return full
-    return None
+            recordings.append(full)
+    return recordings
 
 
 def newest_meeting_with_audio():
@@ -101,7 +102,9 @@ def export_minutes(minutes_md):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="MoM pipeline orchestrator")
+    ap = argparse.ArgumentParser(
+        description="MoM pipeline orchestrator",
+        epilog="Options after -- go to transcribe_gpu.py, e.g. -- --model medium")
     ap.add_argument("meeting", nargs="?", default=None,
                     help="meeting folder (relative to repo root or absolute)")
     ap.add_argument("--meeting", dest="meeting_opt", default=None,
@@ -110,22 +113,22 @@ def main():
                     help="re-transcribe even if a transcript already exists")
     ap.add_argument("--export-only", action="store_true",
                     help="skip transcription; only build docx/pdf from minutes.md")
-    # Anything after -- is passed through to transcribe_gpu.py (e.g. --model medium)
-    ap.add_argument("transcribe_args", nargs=argparse.REMAINDER,
-                    help="extra args forwarded to transcribe_gpu.py (after --)")
-    args = ap.parse_args()
+    # Split at -- by hand: argparse.REMAINDER also swallows our own flags when they
+    # follow the meeting folder.
+    argv = sys.argv[1:]
+    split = argv.index("--") if "--" in argv else len(argv)
+    args = ap.parse_args(argv[:split])
+    extra = argv[split + 1:]
 
     meeting_dir = resolve_meeting_dir(args.meeting or args.meeting_opt)
     log(f"meeting folder: {meeting_dir}")
 
-    extra = [a for a in args.transcribe_args if a != "--"]
-
     # --- Phase 1: transcription ---
     if not args.export_only:
-        audio = find_audio(meeting_dir)
-        if not audio:
+        recordings = find_audio(meeting_dir)
+        if not recordings:
             log("no audio file found; skipping transcription.")
-        else:
+        for audio in recordings:
             transcript_txt = os.path.splitext(audio)[0] + ".txt"
             if args.force or not os.path.isfile(transcript_txt):
                 log(f"transcribing: {os.path.basename(audio)}")

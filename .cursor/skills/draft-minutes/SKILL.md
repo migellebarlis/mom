@@ -14,6 +14,9 @@ A meeting folder under `meetings/<name>/` containing a transcript:
 - `<recording>.md` — clean readable transcript (preferred source), or
 - `<recording>.txt` — timestamped transcript (fallback).
 
+A meeting recorded in parts has one transcript per recording. Read all of them, in
+order, and write a single `minutes.md`.
+
 The output is always `meetings/<name>/minutes.md` (this exact filename; the
 export scripts depend on it).
 

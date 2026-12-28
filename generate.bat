@@ -4,7 +4,7 @@ cd /d "%~dp0"
 
 REM ============================================================
 REM  MoM pipeline - single command
-REM  - transcribes the recording in a meeting folder (GPU)
+REM  - transcribes every recording in a meeting folder (GPU)
 REM  - rebuilds minutes.docx / minutes.pdf from minutes.md
 REM
 REM  Usage:
