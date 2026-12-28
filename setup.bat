@@ -38,7 +38,7 @@ if not defined CONDA_EXE_FOUND (
 echo [conda] using: %CONDA_EXE_FOUND%
 
 echo [1/4] Creating conda environment "%ENV_NAME%" (python=%PY_VER%)...
-call "%CONDA_EXE_FOUND%" create -y -n %ENV_NAME% python=%PY_VER%
+call "%CONDA_EXE_FOUND%" create -y -n %ENV_NAME% --override-channels -c conda-forge python=%PY_VER%
 if errorlevel 1 ( echo [ERROR] conda env creation failed. & pause & exit /b 1 )
 
 echo [2/4] Upgrading pip...
