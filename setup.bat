@@ -47,11 +47,11 @@ call "%CONDA_EXE_FOUND%" run -n %ENV_NAME% python -m pip install --upgrade pip
 echo [3/4] Installing faster-whisper + CUDA 12 runtime libraries...
 REM nvidia-cuda-runtime-cu12 provides cudart64_12.dll, which cuBLAS depends on.
 call "%CONDA_EXE_FOUND%" run -n %ENV_NAME% pip install faster-whisper nvidia-cublas-cu12 nvidia-cudnn-cu12 nvidia-cuda-runtime-cu12
-if errorlevel 1 ( echo [ERROR] pip install (transcription) failed. & pause & exit /b 1 )
+if errorlevel 1 ( echo [ERROR] transcription pip install failed. & pause & exit /b 1 )
 
 echo [4/4] Installing document export libraries (python-docx, reportlab)...
 call "%CONDA_EXE_FOUND%" run -n %ENV_NAME% pip install python-docx reportlab
-if errorlevel 1 ( echo [ERROR] pip install (export) failed. & pause & exit /b 1 )
+if errorlevel 1 ( echo [ERROR] export pip install failed. & pause & exit /b 1 )
 
 echo.
 echo ============================================================
